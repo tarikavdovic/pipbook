@@ -1,8 +1,9 @@
-import { FontSize, Spacing } from "@/constants/theme";
+import { Spacing } from "@/constants/theme";
 import { useHeaderOptions } from "@/hooks/use-header-options";
 import { useTheme } from "@/hooks/use-theme";
+import { SymbolView } from "expo-symbols";
 import { Link, Stack } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
 
 // When /trade/4 is opened directly, the list is placed underneath it,
 // so the back button goes to the list instead of leaving the app.
@@ -21,29 +22,46 @@ export default function TradesLayout() {
         name="index"
         options={{
           title: "My trades",
+          headerLeft: () => (
+            // asChild: Link passes its navigation to the Pressable inside it.
+            <Link href="/about" asChild>
+              <Pressable
+                hitSlop={Spacing.sm} // touch area a bit bigger than the button
+                accessibilityRole="button"
+                accessibilityLabel="About Pipbook"
+                style={({ pressed }) => [
+                  styles.iconButton,
+                  pressed && styles.pressed,
+                ]}
+              >
+                {/* SF Symbol on iOS, Material Symbol on Android and web */}
+                <SymbolView
+                  name={{ ios: "info.circle", android: "info", web: "info" }}
+                  size={26}
+                  tintColor={theme.text} // readable in light, dark and on iOS glass
+                />
+              </Pressable>
+            </Link>
+          ),
           headerRight: () => (
-            <View style={styles.headerLinks}>
-              {/* asChild: Link passes its navigation to the Pressable inside it. */}
-              <Link href="/about" asChild>
-                <Pressable
-                  // makes the touch area bigger than the text
-                  hitSlop={Spacing.sm}
-                  accessibilityRole="link"
-                >
-                  <Text style={[styles.headerLink, { color: theme.primary }]}>
-                    About
-                  </Text>
-                </Pressable>
-              </Link>
-              {/* Opens the New trade modal over the tabs. */}
-              <Link href="/new-trade" asChild>
-                <Pressable hitSlop={Spacing.sm} accessibilityRole="link">
-                  <Text style={[styles.headerLink, { color: theme.primary }]}>
-                    Add
-                  </Text>
-                </Pressable>
-              </Link>
-            </View>
+            // Opens the New trade modal over the tabs.
+            <Link href="/new-trade" asChild>
+              <Pressable
+                hitSlop={Spacing.sm}
+                accessibilityRole="button"
+                accessibilityLabel="Add trade"
+                style={({ pressed }) => [
+                  styles.iconButton,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <SymbolView
+                  name={{ ios: "plus", android: "add", web: "add" }}
+                  size={26}
+                  tintColor={theme.text}
+                />
+              </Pressable>
+            </Link>
           ),
         }}
       />
@@ -54,6 +72,12 @@ export default function TradesLayout() {
 }
 
 const styles = StyleSheet.create({
-  headerLinks: { flexDirection: "row", gap: Spacing.md },
-  headerLink: { fontSize: FontSize.body, fontWeight: "600" },
+  // At least 44x44, the minimum comfortable touch size; icon in the middle.
+  iconButton: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pressed: { opacity: 0.6 },
 });
