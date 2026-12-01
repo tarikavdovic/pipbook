@@ -20,7 +20,7 @@ Scan the QR code with Expo Go (SDK 58).
 - [x] Trade details screen
 - [x] About screen and not-found screen
 - [ ] Add and edit trades with validation
-- [ ] Tabs for Trades, Stats and Profile
+- [ ] Tabs for Trades, Stats and Profile; adding a trade opens as a modal (partly done: Trades and Stats tabs, New trade modal)
 - [ ] Chart screenshot from the camera or gallery
 - [ ] Settings saved on the device
 - [ ] Login and trades stored in Supabase
@@ -32,3 +32,9 @@ Scan the QR code with Expo Go (SDK 58).
 | Light mode | Dark mode |
 | --- | --- |
 | ![Home screen in light mode](docs/home-light.png) | ![Home screen in dark mode](docs/home-dark.png) |
+
+### Tabs
+
+| Trades tab | Stats tab |
+| --- | --- |
+| ![Trades tab](docs/tab-trades.png) | ![Stats tab](docs/tab-stats.png) |
