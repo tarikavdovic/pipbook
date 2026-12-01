@@ -4,6 +4,12 @@ import { useTheme } from "@/hooks/use-theme";
 import { Link, Stack } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+// When /trade/4 is opened directly, the list is placed underneath it,
+// so the back button goes to the list instead of leaving the app.
+export const unstable_settings = {
+  initialRouteName: "index",
+};
+
 // The Stack inside the Trades tab: the list, and the details on top of it.
 export default function TradesLayout() {
   const theme = useTheme();

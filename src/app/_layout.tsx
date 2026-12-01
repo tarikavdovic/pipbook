@@ -13,6 +13,12 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useHeaderOptions } from "@/hooks/use-header-options";
 
+// When a page is opened directly by its address (e.g. /new-trade or /about),
+// the tabs are placed underneath it, so closing it goes back to the tabs.
+export const unstable_settings = {
+  initialRouteName: "(tabs)",
+};
+
 export default function RootLayout() {
   const headerOptions = useHeaderOptions();
 
