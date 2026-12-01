@@ -25,6 +25,11 @@ export default function RootLayout() {
         {/* The tabs have their own Stacks with headers, so hide this one. */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="about" options={{ title: "About" }} />
+        {/* A modal slides up over everything, including the tab bar. */}
+        <Stack.Screen
+          name="new-trade"
+          options={{ presentation: "modal", title: "New trade" }}
+        />
         <Stack.Screen name="+not-found" />
       </Stack>
     </>
