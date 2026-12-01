@@ -1,3 +1,14 @@
+/*
+  Navigator tree (folders in brackets are groups, they are not part of the address):
+
+  Root Stack (src/app/_layout.tsx)
+  ├─ (tabs)  [headerShown: false] — NativeTabs (src/app/(tabs)/_layout.tsx)
+  │  ├─ (trades)  Stack: index "My trades" (headerRight: About + Add), trade/[id]
+  │  └─ stats     Stack: index "Stats"
+  ├─ about
+  ├─ new-trade  [presentation: 'modal']
+  └─ +not-found
+*/
 import { Link, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { Pressable, StyleSheet, Text } from "react-native";
