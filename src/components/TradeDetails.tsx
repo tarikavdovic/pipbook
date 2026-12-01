@@ -1,3 +1,4 @@
+import InfoRow from "@/components/InfoRow";
 import { FontSize, Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 import type { Trade } from "@/types";
@@ -10,18 +11,6 @@ type TradeDetailsProps = {
   trade: Trade;
   children?: ReactNode; // extra content shown at the end, e.g. a button
 };
-
-// One "label ........ value" line.
-function Row({ label, value }: { label: string; value: string }) {
-  const theme = useTheme();
-
-  return (
-    <View style={styles.row}>
-      <Text style={[styles.label, { color: theme.muted }]}>{label}</Text>
-      <Text style={[styles.value, { color: theme.text }]}>{value}</Text>
-    </View>
-  );
-}
 
 export default function TradeDetails({ trade, children }: TradeDetailsProps) {
   const theme = useTheme();
@@ -76,10 +65,10 @@ export default function TradeDetails({ trade, children }: TradeDetailsProps) {
         </View>
 
         <View style={[styles.card, cardColors]}>
-          <Row label="Entry" value={String(trade.entry)} />
-          <Row label="Stop loss" value={String(trade.stopLoss)} />
-          <Row label="Take profit" value={String(trade.takeProfit)} />
-          <Row label="Setup" value={trade.setup} />
+          <InfoRow label="Entry" value={String(trade.entry)} />
+          <InfoRow label="Stop loss" value={String(trade.stopLoss)} />
+          <InfoRow label="Take profit" value={String(trade.takeProfit)} />
+          <InfoRow label="Setup" value={trade.setup} />
         </View>
 
         <View style={[styles.card, cardColors]}>
@@ -125,18 +114,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     gap: Spacing.sm,
   },
-  row: {
-    flexDirection: "row",
-    justifyContent: "space-between", // label left, value right
-    gap: Spacing.md,
-  },
   label: { fontSize: FontSize.body },
-  // flexShrink lets a long value wrap instead of pushing out of the card
-  value: {
-    flexShrink: 1,
-    textAlign: "right",
-    fontSize: FontSize.body,
-    fontWeight: "600",
-  },
   notes: { fontSize: FontSize.body },
 });
