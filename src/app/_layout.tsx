@@ -35,7 +35,7 @@ export default function RootLayout() {
       >
         {/* Each name is the file path inside src/app, without .tsx */}
         <Stack.Screen
-          name="index"
+          name="(tabs)/(trades)/index"
           options={{
             title: "My trades",
             headerRight: () => (
@@ -56,7 +56,7 @@ export default function RootLayout() {
         />
         <Stack.Screen name="about" options={{ title: "About" }} />
         {/* The real title is set inside the screen once the trade is loaded. */}
-        <Stack.Screen name="trade/[id]" options={{ title: "" }} />
+        <Stack.Screen name="(tabs)/(trades)/trade/[id]" options={{ title: "" }} />
       </Stack>
     </>
   );
