@@ -24,7 +24,7 @@ Scan the QR code with Expo Go (SDK 58).
 - [ ] Chart screenshot from the camera or gallery
 - [ ] Settings saved on the device
 - [ ] Login and trades stored in Supabase
-- [ ] Stats: win rate, total R, best pair
+- [x] Stats: win rate, total R, best pair
 - [ ] Android build (APK)
 
 ## Screenshots
